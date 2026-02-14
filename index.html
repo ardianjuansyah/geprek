@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Geprek Merah</title>
+    <style>
+                /* Modal Styles */
+                .modal-bg {
+                    display: none;
+                    position: fixed;
+                    z-index: 1000;
+                    left: 0; top: 0; width: 100vw; height: 100vh;
+                    background: rgba(0,0,0,0.4);
+                    justify-content: center;
+                    align-items: center;
+                }
+                .modal-bg.active {
+                    display: flex;
+                }
+                .modal-content {
+                    background: #fff;
+                    border-radius: 20px;
+                    max-width: 350px;
+                    width: 90vw;
+                    padding: 2rem 1.5rem 1.5rem 1.5rem;
+                    box-shadow: 0 8px 32px rgba(215,38,61,0.18);
+                    text-align: center;
+                    position: relative;
+                }
+                .modal-content img {
+                    width: 120px;
+                    height: 120px;
+                    object-fit: cover;
+                    border-radius: 15px;
+                    margin-bottom: 1rem;
+                }
+                .modal-content h3 {
+                    color: var(--primary);
+                    margin: 0.5rem 0 0.5rem 0;
+                }
+                .modal-content p {
+                    color: #555;
+                }
+                .close-modal {
+                    position: absolute;
+                    top: 10px;
+                    right: 18px;
+                    font-size: 1.5rem;
+                    color: var(--primary);
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                }
+        :root {
+            --primary: #d7263d;
+            --accent: #f46036;
+            --bg: #fff;
+            --text: #222;
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+        nav {
+            margin-top: 1rem;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary) 60%, var(--accent) 100%);
+            color: #fff;
+            border-radius: 30px;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 16px rgba(215,38,61,0.1);
+        }
+        .hero img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            margin-bottom: 1rem;
+        }
+        .hero h2 {
+            margin: 0.5rem 0 1rem 0;
+            font-size: 2rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .menu-item {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(215,38,61,0.08);
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .menu-item:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 6px 24px rgba(215,38,61,0.15);
+        }
+        .menu-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 0.5rem;
+        }
+        .menu-item h3 {
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+        .menu-item p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        footer {
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 1.2rem 1rem;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            margin-top: 2rem;
+        }
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            .container {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ayam Geprek Merah</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="menu.html">Menu</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+    <div class="container">
+        <section class="hero" id="about">
+            <img src=https://media.istockphoto.com/id/2185514966/id/foto/nasi-ayam-geprek-teriyaki-lezat-atau-teriyaki-ayam-goreng-hancur-ditambah-dengan-nasi-putih.webp?a=1&b=1&s=612x612&w=0&k=20&c=fYCV7fFMxhPdt3ajhGO2i3AsL2cLyzfpIuRQj-UoxNQ= alt="Ayam Geprek">
+            <h2>Selamat Datang di Ayam Geprek Merah!</h2>
+            <p style="text-align:center;max-width:500px;margin:0 auto;line-height:1.7;">Rasakan sensasi pedas dan gurih ayam geprek dengan tema merah estetik yang menggugah selera. Cocok untuk pecinta kuliner pedas dan kekinian!</p>
+        </section>
+        <section id="menu">
+            <h2 style="color:var(--primary);text-align:center;margin-top:2rem;">Menu</h2>
+            <div class="menu">
+                <div class="menu-item" onclick="showMenuDetail('Ayam Geprek Original','https://media.istockphoto.com/id/1310768631/id/foto/ayam-geprek-indonesian-food-ayam-goreng-renyah-dengan-sambal-sambal-sambal-pedas-dan-panas.webp?a=1&b=1&s=612x612&w=0&k=20&c=js_HEKHg6cwb9fNyH6aXgxQ6RWMUaFI001H0kXcWP9w=','Ayam goreng crispy dengan sambal geprek khas merah, pedas dan gurih.')">
+                    <img src="https://media.istockphoto.com/id/1310768631/id/foto/ayam-geprek-indonesian-food-ayam-goreng-renyah-dengan-sambal-sambal-sambal-pedas-dan-panas.webp?a=1&b=1&s=612x612&w=0&k=20&c=js_HEKHg6cwb9fNyH6aXgxQ6RWMUaFI001H0kXcWP9w=" alt="Ayam Geprek Original">
+                    <h3>Ayam Geprek Original</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 18.000</div>
+                    <p>Ayam goreng crispy dengan sambal geprek khas merah, pedas dan gurih.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Ayam Geprek Keju','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_HCkyu3yvQPUrJ25V1wsAQOD5O_xAY83dJw&s','Ayam geprek dengan topping keju leleh, perpaduan pedas dan creamy.')">
+                    <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_HCkyu3yvQPUrJ25V1wsAQOD5O_xAY83dJw&s alt="Ayam Geprek Keju">
+                    <h3>Ayam Geprek Keju</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 21.000</div>
+                    <p>Ayam geprek dengan topping keju leleh, perpaduan pedas dan creamy.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Ayam Geprek Mozarella','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSovNg_B3JkHCTjivemQOdIThJV7W2VfD3QGQ&s','Ayam geprek dengan lelehan keju mozarella, nikmat dan estetik.')">
+                    <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSovNg_B3JkHCTjivemQOdIThJV7W2VfD3QGQ&s alt="Ayam Geprek Mozarella">
+                    <h3>Ayam Geprek Mozarella</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 25.000</div>
+                    <p>Ayam geprek dengan lelehan keju mozarella, nikmat dan estetik.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Ayam Geprek Sambal Ijo','https://i.ytimg.com/vi/pTaGvlXU-cw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLALnjOAOczBD8QpAWrA8clhrRSxYA','Ayam geprek dengan sambal ijo khas Padang, pedas segar dan menggoda.')">
+                    <img src=https://i.ytimg.com/vi/pTaGvlXU-cw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLALnjOAOczBD8QpAWrA8clhrRSxYA alt="Ayam Geprek Sambal Ijo">
+                    <h3>Ayam Geprek Sambal Ijo</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 20.000</div>
+                    <p>Ayam geprek dengan sambal ijo khas Padang, pedas segar dan menggoda.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Ayam Geprek Telur Asin','https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH3TznACT7e2A5KeX-SiS59uApJ5nkpo4iPQ&s','Ayam geprek dengan saus telur asin creamy dan gurih.')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH3TznACT7e2A5KeX-SiS59uApJ5nkpo4iPQ&s alt="Ayam Geprek Telur Asin">
+                    <h3>Ayam Geprek Telur Asin</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 22.000</div>
+                    <p>Ayam geprek dengan saus telur asin creamy dan gurih.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Ayam Geprek Jumbo','https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80','Porsi ayam geprek ekstra besar, cocok untuk sharing atau super lapar!')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Ayam Geprek Jumbo">
+                    <h3>Ayam Geprek Jumbo</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 28.000</div>
+                    <p>Porsi ayam geprek ekstra besar, cocok untuk sharing atau super lapar!</p>
+                </div>
+            </div>
+            <h2 style="color:var(--primary);text-align:center;margin-top:2.5rem;">Menu Minuman</h2>
+            <div class="menu">
+                <div class="menu-item" onclick="showMenuDetail('Es Teh Manis','https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80','Teh manis segar dengan es batu, pelepas dahaga sejati.')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Es Teh Manis">
+                    <h3>Es Teh Manis</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 5.000</div>
+                    <p>Teh manis segar dengan es batu, pelepas dahaga sejati.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Es Jeruk','https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80','Minuman jeruk segar, manis asam alami, cocok untuk semua menu.')">
+                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Es Jeruk">
+                    <h3>Es Jeruk</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 7.000</div>
+                    <p>Minuman jeruk segar, manis asam alami, cocok untuk semua menu.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Lemon Tea','https://images.unsplash.com/photo-1519864600265-abb7f27c4c8e?auto=format&fit=crop&w=400&q=80','Teh dengan perasan lemon segar, rasa unik dan menyegarkan.')">
+                    <img src="https://images.unsplash.com/photo-1519864600265-abb7f27c4c8e?auto=format&fit=crop&w=400&q=80" alt="Lemon Tea">
+                    <h3>Lemon Tea</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 8.000</div>
+                    <p>Teh dengan perasan lemon segar, rasa unik dan menyegarkan.</p>
+                </div>
+                <div class="menu-item" onclick="showMenuDetail('Air Mineral','https://images.unsplash.com/photo-1502741126161-68b3b7ee8b89?auto=format&fit=crop&w=400&q=80','Air mineral dingin, pilihan sehat dan praktis.')">
+                    <img src="https://images.unsplash.com/photo-1502741126161-68b3b7ee8b89?auto=format&fit=crop&w=400&q=80" alt="Air Mineral">
+                    <h3>Air Mineral</h3>
+                    <div style="color:#d7263d;font-weight:bold;margin-bottom:0.3rem;">Rp 4.000</div>
+                    <p>Air mineral dingin, pilihan sehat dan praktis.</p>
+                </div>
+            </div>
+            <div style="text-align:center;margin:2rem 0;">
+                <a href="https://wa.me/6283136971932?text=Halo%20Ayam%20Geprek%20Merah%2C%20saya%20ingin%20order!" target="_blank" rel="noopener noreferrer" style="background:var(--accent);color:#fff;padding:1rem 2rem;border-radius:30px;font-size:1.2rem;text-decoration:none;box-shadow:0 2px 8px rgba(244,96,54,0.15);display:inline-block;transition:background 0.2s;">Order via WhatsApp</a>
+                <div style="margin-top:1.2rem;">
+                    <span style="display:block;color:var(--primary);font-weight:500;margin-bottom:0.5rem;">Atau pesan online via:</span>
+                    <a href="https://food.grab.com/id/id/restaurant/ayam-geprek-merah-estetik" target="_blank" rel="noopener noreferrer" style="background:#00b14f;color:#fff;padding:0.7rem 1.5rem;border-radius:30px;font-size:1rem;text-decoration:none;box-shadow:0 2px 8px rgba(0,177,79,0.12);margin:0 0.3rem;display:inline-block;transition:background 0.2s;">GrabFood</a>
+                    <a href="https://gofood.link/ayamgeprekmerah" target="_blank" rel="noopener noreferrer" style="background:#00aa13;color:#fff;padding:0.7rem 1.5rem;border-radius:30px;font-size:1rem;text-decoration:none;box-shadow:0 2px 8px rgba(0,170,19,0.12);margin:0 0.3rem;display:inline-block;transition:background 0.2s;">GoFood</a>
+                    <a href="https://shopee.co.id/universal-link/ayamgeprekmerah" target="_blank" rel="noopener noreferrer" style="background:#ee4d2d;color:#fff;padding:0.7rem 1.5rem;border-radius:30px;font-size:1rem;text-decoration:none;box-shadow:0 2px 8px rgba(238,77,45,0.12);margin:0 0.3rem;display:inline-block;transition:background 0.2s;">ShopeeFood</a>
+                </div>
+            </div>
+        </section>
+        <section id="contact" style="margin-top:2rem;text-align:center;">
+                    <section id="testimoni" style="margin-top:2rem;">
+                        <h2 style="color:var(--primary);text-align:center;">Testimoni Pelanggan</h2>
+                        <div id="testimoni-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;"></div>
+                        <div id="ulasan-form-container" style="margin-top:2rem;text-align:center;">
+                            <h3 style="color:var(--primary);margin-bottom:0.5rem;">Tulis Ulasan Anda</h3>
+                            <form id="ulasanForm" style="display:inline-block;max-width:350px;width:100%;background:#fff;padding:1.2rem 1rem;border-radius:18px;box-shadow:0 2px 8px rgba(215,38,61,0.08);border:1.5px solid var(--primary);">
+                                <input type="text" id="namaUlasan" placeholder="Nama Anda" required style="width:100%;padding:0.5rem;margin-bottom:0.7rem;border-radius:8px;border:1px solid #ccc;font-family:inherit;">
+                                <textarea id="pesanUlasan" placeholder="Tulis ulasan..." required rows="3" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #ccc;font-family:inherit;resize:vertical;"></textarea>
+                                <div style="margin:0.7rem 0 0.3rem 0;text-align:left;">
+                                    <label for="ratingUlasan" style="font-weight:500;color:var(--primary);">Rating: </label>
+                                    <span id="starRating">
+                                        <span class="star" data-value="1" style="font-size:1.3rem;cursor:pointer;color:#ccc;">&#9733;</span>
+                                        <span class="star" data-value="2" style="font-size:1.3rem;cursor:pointer;color:#ccc;">&#9733;</span>
+                                        <span class="star" data-value="3" style="font-size:1.3rem;cursor:pointer;color:#ccc;">&#9733;</span>
+                                        <span class="star" data-value="4" style="font-size:1.3rem;cursor:pointer;color:#ccc;">&#9733;</span>
+                                        <span class="star" data-value="5" style="font-size:1.3rem;cursor:pointer;color:#ccc;">&#9733;</span>
+                                    </span>
+                                    <input type="hidden" id="ratingUlasan" name="ratingUlasan" value="0">
+                                </div>
+                                <button type="submit" style="margin-top:0.7rem;background:var(--accent);color:#fff;padding:0.6rem 1.5rem;border-radius:30px;font-size:1rem;border:none;cursor:pointer;transition:background 0.2s;">Kirim Ulasan</button>
+                                <div id="ulasanMsg" style="margin-top:0.5rem;color:var(--primary);font-size:0.95rem;"></div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section id="faq" style="margin-top:2rem;">
+                        <h2 style="color:var(--primary);text-align:center;">FAQ</h2>
+                        <div style="max-width:700px;margin:0 auto;text-align:left;">
+                            <b>Q: Apakah bisa pesan online?</b>
+                            <p>A: Bisa, silakan klik tombol WhatsApp di atas untuk order langsung.</p>
+                            <b>Q: Apakah tersedia level pedas?</b>
+                            <p>A: Tersedia level 1-5, bisa pilih sesuai selera.</p>
+                            <b>Q: Apakah ada layanan antar?</b>
+                            <p>A: Ya, kami melayani delivery area sekitar Jakarta.</p>
+                        </div>
+                    </section>
+            <h2 style="color:var(--primary);">Kontak</h2>
+            <p>Hubungi kami di <a href="mailto:info@ayamgeprekmerah.com" style="color:var(--accent);">info@ayamgeprekmerah.com</a></p>
+            <p>Instagram: <a href="https://instagram.com/ayamgeprekmerah" style="color:var(--accent);">@ayamgeprekmerah</a></p>
+        </section>
+    </div>
+    <footer style="position:relative;">
+        <div style="margin-bottom:1rem;">
+            <b>Jam Buka:</b> Senin - Minggu, 10.00 - 22.00 WIB<br>
+            <b>Alamat:</b> Jl. Pedas No. 1, Jakarta
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem 0 0.5rem 0;text-align:center;width:100%;color:#fff;background:none;">
+            &copy; 2026 Ayam Geprek Merah. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Modal Popup (pindah ke luar footer) -->
+    <div class="modal-bg" id="menuModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeMenuDetail()">&times;</button>
+            <img id="modalImg" src="" alt="Menu Detail">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDesc"></p>
+            <a id="orderBtn" href="#" target="_blank" style="display:inline-block;margin-top:1.2rem;background:var(--accent);color:#fff;padding:0.7rem 1.5rem;border-radius:30px;font-size:1rem;text-decoration:none;box-shadow:0 2px 8px rgba(244,96,54,0.15);transition:background 0.2s;">Pesan Sekarang</a>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+function showMenuDetail(title, img, desc) {
+    document.getElementById('modalTitle').innerText = title;
+    var modalImg = document.getElementById('modalImg');
+    modalImg.src = img;
+    modalImg.alt = title;
+    document.getElementById('modalDesc').innerText = desc;
+    // WhatsApp order link
+    var waNumber = '6283136971932';
+    var pesan = encodeURIComponent('Halo Ayam Geprek Merah, saya ingin pesan: ' + title);
+    document.getElementById('orderBtn').href = 'https://wa.me/' + waNumber + '?text=' + pesan;
+    document.getElementById('menuModal').classList.add('active');
+}
+function closeMenuDetail() {
+    document.getElementById('menuModal').classList.remove('active');
+}
+// Optional: close modal on background click
+document.getElementById('menuModal').addEventListener('click', function(e) {
+    if (e.target === this) closeMenuDetail();
+});
+
+// Fitur testimoni hanya dari user (tanpa testimoni default)
+let userTestimoni = [];
+// Cek localStorage saat load
+if (localStorage.getItem('userTestimoni')) {
+    try {
+        userTestimoni = JSON.parse(localStorage.getItem('userTestimoni')) || [];
+    } catch(e) { userTestimoni = []; }
+}
+
+function renderTestimoni() {
+    const container = document.getElementById('testimoni-list');
+    if (!container) return;
+    // Hanya tampilkan testimoni dari user
+    const allTestimoni = userTestimoni.map((t, idx) => ({...t, canDelete: true, idx}));
+    if (allTestimoni.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:#888;">Belum ada testimoni.</div>';
+    } else {
+        container.innerHTML = allTestimoni.map(t => {
+            let stars = '';
+            if (typeof t.rating === 'number' && t.rating > 0) {
+                for (let i = 1; i <= 5; i++) {
+                    stars += `<span style='color:${i <= t.rating ? '#f46036' : '#ccc'};font-size:1.1rem;'>&#9733;</span>`;
+                }
+            }
+            return `
+            <div style="background:#fff;border-radius:20px;padding:1rem;border:1.5px solid var(--primary);box-shadow:0 2px 8px rgba(215,38,61,0.08);position:relative;">
+                <p style="font-style:italic;">${t.pesan}</p>
+                ${stars ? `<div style='margin-bottom:0.3rem;'>${stars}</div>` : ''}
+                <b>- ${t.nama}</b>
+                <button onclick=\"hapusUlasan(${t.idx})\" title='Hapus ulasan' style='position:absolute;top:8px;right:12px;background:none;border:none;color:#d7263d;font-size:1.2rem;cursor:pointer;'>&#10006;</button>
+            </div>
+            `;
+        }).join('');
+    }
+    // Simpan ke localStorage setiap kali render
+    localStorage.setItem('userTestimoni', JSON.stringify(userTestimoni));
+}
+// Fungsi hapus ulasan user
+function hapusUlasan(idx) {
+    if (typeof idx === 'number' && idx >= 0 && idx < userTestimoni.length) {
+        userTestimoni.splice(idx, 1);
+        renderTestimoni();
+    }
+}
+// Form ulasan
+function handleUlasanForm(e) {
+    e.preventDefault();
+    const nama = document.getElementById('namaUlasan').value.trim();
+    const pesan = document.getElementById('pesanUlasan').value.trim();
+    const rating = parseInt(document.getElementById('ratingUlasan').value, 10);
+    const msg = document.getElementById('ulasanMsg');
+    if (nama.length < 2 || pesan.length < 5) {
+        msg.textContent = 'Nama dan ulasan minimal 2 & 5 karakter.';
+        return;
+    }
+    if (!rating || rating < 1 || rating > 5) {
+        msg.textContent = 'Silakan beri rating bintang.';
+        return;
+    }
+    userTestimoni.push({ pesan: '"' + pesan.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '"', nama: nama.replace(/</g,'&lt;').replace(/>/g,'&gt;'), rating });
+    renderTestimoni();
+    document.getElementById('ulasanForm').reset();
+    // Reset bintang
+    updateStarDisplay(0);
+    msg.textContent = 'Terima kasih atas ulasan Anda!';
+    setTimeout(()=>{ msg.textContent = ''; }, 2500);
+}
+// Fitur rating bintang pada form
+function updateStarDisplay(rating) {
+    const stars = document.querySelectorAll('#starRating .star');
+    stars.forEach(star => {
+        const val = parseInt(star.getAttribute('data-value'), 10);
+        star.style.color = val <= rating ? '#f46036' : '#ccc';
+    });
+    document.getElementById('ratingUlasan').value = rating;
+}
+
+function setupStarRating() {
+    const stars = document.querySelectorAll('#starRating .star');
+    stars.forEach(star => {
+        star.addEventListener('mouseenter', function() {
+            updateStarDisplay(parseInt(this.getAttribute('data-value'), 10));
+        });
+        star.addEventListener('mouseleave', function() {
+            // Tampilkan rating yang sudah dipilih
+            const current = parseInt(document.getElementById('ratingUlasan').value, 10) || 0;
+            updateStarDisplay(current);
+        });
+        star.addEventListener('click', function() {
+            updateStarDisplay(parseInt(this.getAttribute('data-value'), 10));
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderTestimoni();
+    var form = document.getElementById('ulasanForm');
+    if(form) form.addEventListener('submit', handleUlasanForm);
+    setupStarRating();
+    updateStarDisplay(0);
+});
+</script>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang | Ayam Geprek Merah Estetik</title>
+    <style>
+        :root {
+            --primary: #d7263d;
+            --accent: #f46036;
+            --bg: #fff;
+            --text: #222;
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+        nav {
+            margin-top: 1rem;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .about {
+            background: linear-gradient(135deg, var(--primary) 60%, var(--accent) 100%);
+            color: #fff;
+            border-radius: 30px;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 16px rgba(215,38,61,0.1);
+            text-align: center;
+        }
+        .about h2 {
+            margin: 0.5rem 0 1rem 0;
+            font-size: 2rem;
+        }
+        .about p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        footer {
+              background: var(--primary);
+              color: #fff;
+              text-align: center;
+              padding: 0 1rem 0 1rem;
+              border-top-left-radius: 40px;
+              border-top-right-radius: 40px;
+              margin-top: 2rem;
+              position: fixed;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              width: 100vw;
+              z-index: 10;
+        }
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .about h2 {
+                font-size: 1.2rem;
+            }
+            .container {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ayam Geprek Merah</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="menu.html">Menu</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+    <div class="container">
+        <section class="about">
+            <h2>Tentang Kami</h2>
+            <p>Ayam Geprek Merah adalah tempat terbaik untuk menikmati ayam geprek dengan cita rasa pedas. Kami mengutamakan kualitas bahan, sambal khas merah, dan pelayanan ramah. Berdiri sejak 2026, kami hadir untuk pecinta kuliner pedas dan kekinian.</p>
+        </section>
+    </div>
+    <footer style="position:relative;">
+        <footer>
+            <div style="padding:1rem 0 0.5rem 0;text-align:center;width:100%;color:#fff;background:none;">
+                &copy; 2026 Ayam Geprek Merah. All rights reserved.
+            </div>
+        </footer>
+    </footer>
+</body>
+</html>
